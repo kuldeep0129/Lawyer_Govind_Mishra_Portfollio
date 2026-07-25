@@ -1,0 +1,385 @@
+/* =========================================================
+   Premium 3D Glass Cards — Advocate Portfolio
+   Inspired by Uiverse (Smit-Prajapati), recolored for chambers
+   ========================================================= */
+
+.glass3d-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  .glass3d-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .glass3d-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.glass3d {
+  width: 100%;
+  max-width: 340px;
+  height: 340px;
+  margin-inline: auto;
+  perspective: 1000px;
+}
+
+.glass3d__card {
+  position: relative;
+  height: 100%;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #2c6674 0%, #1a3d4a 48%, #152238 100%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  transform-style: preserve-3d;
+  box-shadow:
+    rgba(21, 34, 56, 0) 40px 50px 25px -40px,
+    rgba(21, 34, 56, 0.14) 0px 22px 28px -8px;
+  overflow: hidden;
+}
+
+/* Soft premium variants so the grid doesn’t feel identical */
+.glass3d:nth-child(2) .glass3d__card {
+  background: linear-gradient(135deg, #3a7582 0%, #244a56 50%, #1a2f3c 100%);
+}
+
+.glass3d:nth-child(3) .glass3d__card {
+  background: linear-gradient(145deg, #9a7b4f 0%, #5c4a32 45%, #152238 100%);
+}
+
+.glass3d:nth-child(4) .glass3d__card {
+  background: linear-gradient(135deg, #1f4d58 0%, #2c6674 40%, #101925 100%);
+}
+
+.glass3d:nth-child(5) .glass3d__card {
+  background: linear-gradient(150deg, #4a6b75 0%, #2a4550 50%, #152238 100%);
+}
+
+.glass3d:nth-child(6) .glass3d__card {
+  background: linear-gradient(135deg, #2c6674 0%, #9a7b4f 55%, #152238 100%);
+}
+
+.glass3d:nth-child(7) .glass3d__card {
+  background: linear-gradient(145deg, #1f4d58 0%, #4a6b75 45%, #152238 100%);
+}
+
+.glass3d__glass {
+  transform-style: preserve-3d;
+  position: absolute;
+  inset: 8px;
+  border-radius: 22px;
+  border-top-right-radius: 100%;
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  transform: translate3d(0, 0, 25px);
+  border-left: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass3d__content {
+  position: relative;
+  z-index: 2;
+  padding: 5.5rem 1.6rem 0 1.35rem;
+  transform: translate3d(0, 0, 26px);
+}
+
+.glass3d__title {
+  display: block;
+  color: #152238;
+  font-family: var(--font-display, "Fraunces", Georgia, serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.glass3d__text {
+  display: block;
+  color: rgba(21, 34, 56, 0.72);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin-top: 0.75rem;
+  font-family: var(--font-body, "Outfit", sans-serif);
+}
+
+.glass3d__bottom {
+  padding: 0.55rem 0.35rem;
+  transform-style: preserve-3d;
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.1rem;
+  right: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transform: translate3d(0, 0, 26px);
+  z-index: 3;
+}
+
+.glass3d__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #1f4d58;
+  font-family: var(--font-body, "Outfit", sans-serif);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.glass3d__more svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.5px;
+  transition: transform 0.25s ease;
+}
+
+.glass3d__more:hover {
+  color: #152238;
+  transform: translate3d(0, 0, 10px);
+}
+
+.glass3d__more:hover svg {
+  transform: translateX(3px);
+}
+
+.glass3d__tags {
+  display: flex;
+  gap: 0.4rem;
+  transform-style: preserve-3d;
+}
+
+.glass3d__tag {
+  width: 30px;
+  aspect-ratio: 1;
+  padding: 5px;
+  background: rgb(255, 255, 255);
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-content: center;
+  box-shadow: rgba(21, 34, 56, 0.28) 0px 7px 5px -5px;
+  color: #1f4d58;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-body, "Outfit", sans-serif);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.glass3d__tag:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.glass3d__tag:nth-child(2) {
+  transition-delay: 0.12s;
+}
+
+.glass3d__tag:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.glass3d__tag:hover {
+  background: #152238;
+  color: #fff;
+}
+
+/* Layered circles — premium depth stack */
+.glass3d__logo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.glass3d__circle {
+  display: block;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 0;
+  right: 0;
+  box-shadow: rgba(21, 34, 56, 0.12) -10px 10px 20px 0px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass3d__circle--1 {
+  width: 160px;
+  transform: translate3d(0, 0, 20px);
+  top: 8px;
+  right: 8px;
+}
+
+.glass3d__circle--2 {
+  width: 130px;
+  transform: translate3d(0, 0, 40px);
+  top: 12px;
+  right: 12px;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  transition-delay: 0.08s;
+  background: rgba(232, 238, 240, 0.22);
+}
+
+.glass3d__circle--3 {
+  width: 100px;
+  transform: translate3d(0, 0, 60px);
+  top: 18px;
+  right: 18px;
+  transition-delay: 0.16s;
+  background: rgba(44, 102, 116, 0.18);
+}
+
+.glass3d__circle--4 {
+  width: 72px;
+  transform: translate3d(0, 0, 80px);
+  top: 24px;
+  right: 24px;
+  transition-delay: 0.24s;
+  background: rgba(154, 123, 79, 0.2);
+}
+
+.glass3d__circle--5 {
+  width: 46px;
+  transform: translate3d(0, 0, 100px);
+  top: 30px;
+  right: 30px;
+  display: grid;
+  place-content: center;
+  transition-delay: 0.32s;
+  background: rgba(21, 34, 56, 0.55);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.glass3d__circle--5 svg,
+.glass3d__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover — 3D tilt + depth pop (Uiverse behavior) */
+.glass3d:hover .glass3d__card {
+  transform: rotate3d(1, 1, 0, 28deg);
+  box-shadow:
+    rgba(21, 34, 56, 0.28) 28px 48px 28px -36px,
+    rgba(44, 102, 116, 0.18) 0px 22px 32px 0px;
+}
+
+.glass3d:hover .glass3d__tag {
+  transform: translate3d(0, 0, 50px);
+  box-shadow: rgba(21, 34, 56, 0.2) -5px 18px 12px 0px;
+}
+
+.glass3d:hover .glass3d__circle--2 {
+  transform: translate3d(0, 0, 60px);
+}
+
+.glass3d:hover .glass3d__circle--3 {
+  transform: translate3d(0, 0, 80px);
+}
+
+.glass3d:hover .glass3d__circle--4 {
+  transform: translate3d(0, 0, 100px);
+}
+
+.glass3d:hover .glass3d__circle--5 {
+  transform: translate3d(0, 0, 120px);
+}
+
+.glass3d:hover .glass3d__glass {
+  background: linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.82) 100%
+  );
+}
+
+/* Reveal entrance */
+.glass3d.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(4px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass3d.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+.glass3d-grid .glass3d:nth-child(1).is-visible { transition-delay: 0.05s; }
+.glass3d-grid .glass3d:nth-child(2).is-visible { transition-delay: 0.12s; }
+.glass3d-grid .glass3d:nth-child(3).is-visible { transition-delay: 0.19s; }
+.glass3d-grid .glass3d:nth-child(4).is-visible { transition-delay: 0.26s; }
+.glass3d-grid .glass3d:nth-child(5).is-visible { transition-delay: 0.33s; }
+.glass3d-grid .glass3d:nth-child(6).is-visible { transition-delay: 0.4s; }
+.glass3d-grid .glass3d:nth-child(7).is-visible { transition-delay: 0.47s; }
+
+@media (max-width: 960px) {
+  .glass3d-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .glass3d-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .glass3d {
+    max-width: 100%;
+    height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass3d:hover .glass3d__card,
+  .glass3d:hover .glass3d__tag,
+  .glass3d:hover .glass3d__circle--2,
+  .glass3d:hover .glass3d__circle--3,
+  .glass3d:hover .glass3d__circle--4,
+  .glass3d:hover .glass3d__circle--5 {
+    transform: none;
+  }
+
+  .glass3d,
+  .glass3d__card,
+  .glass3d__circle,
+  .glass3d__tag {
+    transition: none;
+  }
+}

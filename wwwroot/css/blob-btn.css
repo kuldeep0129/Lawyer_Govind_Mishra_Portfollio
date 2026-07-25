@@ -1,0 +1,280 @@
+/* =========================================================
+   Professional Blob Button — Advocate Portfolio
+   Inspired by gooey blob CTA; colors tuned to chambers teal
+   ========================================================= */
+
+.blob-btn {
+  --blob: #2c6674;
+  --blob-deep: #1f4d58;
+  --blob-text: #1f4d58;
+  --blob-fill: #ffffff;
+  --blob-hover-text: #ffffff;
+  --blob-border: 2px;
+  --blob-radius: 999px;
+
+  z-index: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2.1rem;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  color: var(--blob-text);
+  font-family: var(--font-body, "Outfit", sans-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  background: transparent;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--blob-radius);
+  transition: color 0.5s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.blob-btn__text {
+  position: relative;
+  z-index: 2;
+}
+
+.blob-btn::before {
+  content: "";
+  z-index: 1;
+  position: absolute;
+  inset: 0;
+  border: var(--blob-border) solid var(--blob);
+  border-radius: var(--blob-radius);
+  pointer-events: none;
+}
+
+.blob-btn::after {
+  content: "";
+  z-index: -2;
+  position: absolute;
+  left: calc(var(--blob-border) * 1.5);
+  top: calc(var(--blob-border) * 1.5);
+  width: 100%;
+  height: 100%;
+  border-radius: var(--blob-radius);
+  transition: all 0.3s 0.2s ease;
+  pointer-events: none;
+}
+
+.blob-btn:hover,
+.blob-btn:focus-visible {
+  color: var(--blob-hover-text);
+}
+
+.blob-btn:hover::after,
+.blob-btn:focus-visible::after {
+  left: 0;
+  top: 0;
+  transition: all 0.3s ease;
+}
+
+.blob-btn:focus-visible {
+  outline: 2px solid var(--blob);
+  outline-offset: 4px;
+}
+
+.blob-btn__inner {
+  z-index: -1;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: var(--blob-radius);
+  background: var(--blob-fill);
+}
+
+.blob-btn__blobs {
+  position: relative;
+  display: block;
+  height: 100%;
+  filter: url("#goo");
+}
+
+.blob-btn__blob {
+  position: absolute;
+  top: var(--blob-border);
+  width: 25%;
+  height: 100%;
+  background: var(--blob);
+  border-radius: 100%;
+  transform: translate3d(0, 150%, 0) scale(1.7);
+  transition: transform 0.45s ease;
+}
+
+@supports (filter: url("#goo")) {
+  .blob-btn__blob {
+    transform: translate3d(0, 150%, 0) scale(1.4);
+  }
+}
+
+.blob-btn__blob:nth-child(1) {
+  left: 0%;
+  transition-delay: 0s;
+}
+
+.blob-btn__blob:nth-child(2) {
+  left: 30%;
+  transition-delay: 0.08s;
+}
+
+.blob-btn__blob:nth-child(3) {
+  left: 60%;
+  transition-delay: 0.16s;
+}
+
+.blob-btn__blob:nth-child(4) {
+  left: 90%;
+  transition-delay: 0.24s;
+}
+
+.blob-btn:hover .blob-btn__blob,
+.blob-btn:focus-visible .blob-btn__blob {
+  transform: translateZ(0) scale(1.7);
+}
+
+@supports (filter: url("#goo")) {
+  .blob-btn:hover .blob-btn__blob,
+  .blob-btn:focus-visible .blob-btn__blob {
+    transform: translateZ(0) scale(1.4);
+  }
+}
+
+/* Gold / chambers accent variant */
+.blob-btn--gold {
+  --blob: #9a7b4f;
+  --blob-deep: #7d623c;
+  --blob-text: #7d623c;
+}
+
+/* Deep ink variant */
+.blob-btn--ink {
+  --blob: #152238;
+  --blob-deep: #0f1826;
+  --blob-text: #152238;
+}
+
+/* On dark hero: light fill, teal blob */
+.blob-btn--on-dark {
+  --blob: #3d8a9a;
+  --blob-text: #e8f4f6;
+  --blob-fill: rgba(15, 24, 38, 0.55);
+  --blob-hover-text: #ffffff;
+}
+
+.blob-btn--on-dark .blob-btn__inner {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.blob-btn--on-dark {
+  --blob-text: #1f4d58;
+}
+
+.blob-btn--on-dark::before {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.blob-btn--on-dark:hover {
+  --blob-hover-text: #ffffff;
+}
+
+/* Ghost outline on dark (secondary) */
+.blob-btn--ghost-dark {
+  --blob: #ffffff;
+  --blob-text: #ffffff;
+  --blob-fill: transparent;
+  --blob-hover-text: #152238;
+}
+
+.blob-btn--ghost-dark .blob-btn__inner {
+  background: transparent;
+}
+
+.blob-btn--ghost-dark .blob-btn__blob {
+  background: #ffffff;
+}
+
+.blob-btn--ghost-dark:hover::before,
+.blob-btn--ghost-dark:focus-visible::before {
+  border-color: #ffffff;
+}
+
+/* Full width (form) */
+.blob-btn--block {
+  width: 100%;
+  display: inline-flex;
+}
+
+/* Compact nav — premium chambers CTA */
+.blob-btn--nav {
+  padding: 0.48rem 1.05rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+}
+
+.blob-btn--nav .blob-btn__text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-family: "Outfit", "Segoe UI", sans-serif;
+}
+
+.blob-btn--nav .blob-btn__inner {
+  background: #ffffff;
+}
+
+.site-header.is-hero .blob-btn--nav {
+  --blob-text: #1f4d58;
+}
+
+.site-header.is-hero .blob-btn--nav::before {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.site-header.is-hero .blob-btn--nav .blob-btn__inner {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* SVG filter host — visually hidden */
+.blob-goo-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Hero actions spacing */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  align-items: center;
+}
+
+.hero__actions .blob-btn {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob-btn__blob {
+    transition: none;
+  }
+
+  .blob-btn:hover .blob-btn__blob,
+  .blob-btn:focus-visible .blob-btn__blob {
+    transform: translateZ(0) scale(1.4);
+  }
+}

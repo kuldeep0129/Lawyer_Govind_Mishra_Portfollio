@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Govind and Nikita Advocates">
+  <defs>
+    <linearGradient id="gnRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c6674"/>
+      <stop offset="100%" stop-color="#152238"/>
+    </linearGradient>
+    <linearGradient id="gnFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7fafb"/>
+      <stop offset="100%" stop-color="#e4eef0"/>
+    </linearGradient>
+  </defs>
+  <circle cx="80" cy="80" r="76" fill="url(#gnFill)" stroke="url(#gnRing)" stroke-width="3"/>
+  <circle cx="80" cy="80" r="64" fill="none" stroke="#9a7b4f" stroke-width="1.2" opacity="0.55"/>
+  <path d="M80 28 L86 42 L80 38 L74 42 Z" fill="#2c6674"/>
+  <path d="M52 52 h56 M80 52 v10" stroke="#2c6674" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M58 62 l-8 18 h16 Z M102 62 l-8 18 h16 Z" fill="none" stroke="#2c6674" stroke-width="2" stroke-linejoin="round"/>
+  <text x="80" y="118" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="700" fill="#152238" letter-spacing="1">GN</text>
+  <text x="80" y="136" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="600" fill="#2c6674" letter-spacing="2.5">ADVOCATES</text>
+</svg>
