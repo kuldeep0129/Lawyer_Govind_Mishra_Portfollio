@@ -6,7 +6,20 @@
   max-width: 16ch !important;
 }
 
+.about__grid--firm {
+  align-items: stretch;
+}
+
+.about__portrait {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
 .portrait-frame--firm {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: auto !important;
   background:
     linear-gradient(165deg, #eef4f6 0%, #f8f6f2 48%, #e9eef1 100%) !important;
 }
@@ -239,5 +252,13 @@
 
   .field--spacer {
     display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .about__grid--firm .about__portrait,
+  .about__grid--firm .portrait-frame--firm {
+    width: 100%;
+    max-width: 100%;
   }
 }
